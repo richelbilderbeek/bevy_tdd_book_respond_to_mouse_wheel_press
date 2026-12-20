@@ -41,7 +41,7 @@ fn respond_to_mouse_wheel_press(
     mut query: Query<&mut Transform, With<Player>>,
     input: Res<ButtonInput<MouseButton>>,
 ) {
-    let mut player_position = query.single_mut();
+    let mut player_position = query.single_mut().unwrap();
     if input.pressed(MouseButton::Middle) {
         // Do something
         player_position.translation.x += 16.0;
@@ -60,7 +60,7 @@ fn get_player_position(app: &mut App) -> Vec2 {
     // else this assert goes off.
     assert_eq!(count_n_players(app), 1);
     let mut query = app.world_mut().query::<(&Transform, &Player)>();
-    let (transform, _) = query.single(app.world());
+    let (transform, _) = query.single(app.world()).unwrap();
     transform.translation.xy()
 }
 
